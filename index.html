@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Deutsch Übung – Perfekt (Partizip II)</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: skyblue;
+padding:40px;
+}
+
+h1{
+text-align:center;
+color:#003366;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+max-width:900px;
+margin:auto;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.question{
+margin:15px 0;
+font-size:18px;
+}
+
+input{
+padding:8px;
+font-size:16px;
+border-radius:6px;
+border:2px solid #ccc;
+transition:0.3s;
+}
+
+input:hover{
+border-color:#0077ff;
+}
+
+.correct{
+background:#9cff9c;
+}
+
+.wrong{
+background:#ff9c9c;
+}
+
+.correctAnswer{
+margin-left:10px;
+font-weight:bold;
+color:#006600;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#0077ff;
+color:white;
+box-shadow:0 6px #004a99;
+transition:0.2s;
+margin-right:10px;
+}
+
+button:hover{
+background:#3399ff;
+}
+
+button:active{
+box-shadow:0 2px #004a99;
+transform:translateY(4px);
+}
+
+.result{
+font-size:20px;
+margin-top:20px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Perfekt Übung</h1>
+
+<p><b>Anweisung:</b> Ergänze das <b>Partizip II</b> des Verbs. Das Infinitiv steht in Klammern.</p>
+
+<div class="question">1. Ich habe gestern ein Buch <input id="q1"><span id="a1"></span>. (lesen)</div>
+<div class="question">2. Wir haben Pizza <input id="q2"><span id="a2"></span>. (essen)</div>
+<div class="question">3. Sie hat lange Deutsch <input id="q3"><span id="a3"></span>. (lernen)</div>
+<div class="question">4. Er hat das Fenster <input id="q4"><span id="a4"></span>. (öffnen)</div>
+<div class="question">5. Ich habe meine Hausaufgaben <input id="q5"><span id="a5"></span>. (machen)</div>
+<div class="question">6. Wir haben einen Film <input id="q6"><span id="a6"></span>. (sehen)</div>
+<div class="question">7. Sie hat ein neues Auto <input id="q7"><span id="a7"></span>. (kaufen)</div>
+<div class="question">8. Er hat den Brief <input id="q8"><span id="a8"></span>. (schreiben)</div>
+<div class="question">9. Ich habe meine Freunde <input id="q9"><span id="a9"></span>. (treffen)</div>
+<div class="question">10. Wir haben viel Deutsch <input id="q10"><span id="a10"></span>. (sprechen)</div>
+<div class="question">11. Sie hat Musik <input id="q11"><span id="a11"></span>. (hören)</div>
+<div class="question">12. Er hat einen Apfel <input id="q12"><span id="a12"></span>. (nehmen)</div>
+<div class="question">13. Ich habe lange auf dich <input id="q13"><span id="a13"></span>. (warten)</div>
+<div class="question">14. Wir haben im Park <input id="q14"><span id="a14"></span>. (spielen)</div>
+<div class="question">15. Sie hat ein Foto <input id="q15"><span id="a15"></span>. (machen)</div>
+
+<button onclick="checkAnswers()">Antwort prüfen</button>
+<button onclick="resetQuiz()">Erneut versuchen</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+let answers = {
+q1:"gelesen",
+q2:"gegessen",
+q3:"gelernt",
+q4:"geöffnet",
+q5:"gemacht",
+q6:"gesehen",
+q7:"gekauft",
+q8:"geschrieben",
+q9:"getroffen",
+q10:"gesprochen",
+q11:"gehört",
+q12:"genommen",
+q13:"gewartet",
+q14:"gespielt",
+q15:"gemacht"
+};
+
+function checkAnswers(){
+
+let score = 0;
+
+for(let key in answers){
+
+let input = document.getElementById(key);
+let user = input.value.trim().toLowerCase();
+let num = key.replace("q","");
+
+if(user === answers[key]){
+input.classList.remove("wrong");
+input.classList.add("correct");
+document.getElementById("a"+num).innerHTML = " ✅";
+score++;
+}else{
+input.classList.remove("correct");
+input.classList.add("wrong");
+document.getElementById("a"+num).innerHTML =
+" → richtige Antwort: <span class='correctAnswer'>" + answers[key] + "</span>";
+}
+
+}
+
+document.getElementById("result").innerHTML =
+"Richtige Antworten: " + score + " / 15";
+
+}
+
+function resetQuiz(){
+
+for(let key in answers){
+
+let input = document.getElementById(key);
+let num = key.replace("q","");
+
+input.value="";
+input.classList.remove("correct","wrong");
+document.getElementById("a"+num).innerHTML="";
+}
+
+document.getElementById("result").innerHTML="";
+
+}
+
+</script>
+
+</body>
+</html>
